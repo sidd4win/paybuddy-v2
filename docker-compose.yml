@@ -24,8 +24,20 @@ services:
   frontend:
     build: ./frontend
     restart: unless-stopped
-    ports: ["80:3000"]
+    expose: ["3000"]
     depends_on: [backend]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [frontend]
 
 volumes:
   pg_data:
+  caddy_data:
+  caddy_config:
