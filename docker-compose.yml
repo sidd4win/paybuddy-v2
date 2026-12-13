@@ -1,11 +1,12 @@
 services:
   postgres:
     image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: paybuddy
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: paybuddy
-    ports: ["5433:5432"]
+    ports: ["127.0.0.1:5433:5432"]
     volumes: [pg_data:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U paybuddy"]
@@ -14,6 +15,7 @@ services:
 
   backend:
     build: ./backend
+    restart: unless-stopped
     env_file: .env
     depends_on:
       postgres: { condition: service_healthy }
@@ -21,6 +23,7 @@ services:
 
   frontend:
     build: ./frontend
+    restart: unless-stopped
     ports: ["80:3000"]
     depends_on: [backend]
 
