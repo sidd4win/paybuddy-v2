@@ -1,0 +1,48 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  firstName String
+  lastName  String
+  account   Account?
+  createdAt DateTime @default(now())
+}
+
+model Account {
+  id       Int        @id @default(autoincrement())
+  userId   Int        @unique
+  user     User       @relation(fields: [userId], references: [id])
+  balance  Int        @default(0)
+  sent     Transfer[] @relation("from")
+  received Transfer[] @relation("to")
+}
+
+model Transfer {
+  id        Int      @id @default(autoincrement())
+  fromId    Int
+  toId      Int
+  from      Account  @relation("from", fields: [fromId], references: [id])
+  to        Account  @relation("to", fields: [toId], references: [id])
+  amount    Int
+  createdAt DateTime @default(now())
+}
+
+model Topup {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  orderId   String   @unique
+  paymentId String?  @unique
+  amount    Int
+  status    String   @default("created")
+  createdAt DateTime @default(now())
+}
