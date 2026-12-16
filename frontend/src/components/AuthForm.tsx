@@ -64,11 +64,11 @@ export default function AuthForm({ mode }: { mode: "signin" | "signup" }) {
             <div className="row2">
               <div className="field">
                 <label>First name</label>
-                <input className="input" placeholder="Siddharth" value={f.firstName} onChange={set("firstName")} />
+                <input className="input" placeholder="First name"value={f.firstName} onChange={set("firstName")} />
               </div>
               <div className="field">
                 <label>Last name</label>
-                <input className="input" placeholder="Kumar" value={f.lastName} onChange={set("lastName")} />
+                <input className="input" placeholder="Last Name" value={f.lastName} onChange={set("lastName")} />
               </div>
             </div>
           )}
