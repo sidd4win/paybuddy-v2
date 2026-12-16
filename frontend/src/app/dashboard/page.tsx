@@ -5,6 +5,7 @@ import Script from "next/script";
 import axios from "axios";
 import api from "@/lib/api";
 import Logo from "@/components/Logo";
+import ChatWidget from "@/components/ChatWidget";
 
 type U = { id: number; firstName: string; lastName: string };
 type RzpInstance = { open: () => void };
@@ -185,6 +186,7 @@ export default function Dashboard() {
           </div>
         </div>
       )}
+      <ChatWidget />
     </main>
   );
 }
